@@ -1,0 +1,19 @@
+CONTACTO
+==================================================
+Nombre: Gerard Glez
+Teléfono: +53 59072053
+Email: negociospropios01@gmail.com
+
+RESUMEN DEL PROGRAMA
+==================================================
+Nauta Auto Login es una herramienta diseñada para facilitar la conexión al portal cautivo Nauta Hogar en Cuba.
+
+Características Principales:
+- Autenticación automática: Guarda tus credenciales para iniciar sesión rápidamente.
+- Reconexión inteligente: Detecta desconexiones y reintenta conectar automáticamente si está configurado.
+- Monitoreo de red: Visualiza la velocidad de subida y bajada en tiempo real.
+- Historial de conexiones: Mantén un registro detallado de tus sesiones y tiempo de uso.
+- Gestión de usuarios: Administra múltiples cuentas y cambia entre ellas fácilmente.
+
+Este software es gratuito y de código abierto.
+Versión: 1.0.0

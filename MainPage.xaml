@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="NautaAutoLogin.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:NautaAutoLogin"
+    Title="Nauta Auto Login">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*">
+            <StackLayout Padding="20" Grid.Row="0">
+                <Label Text="Nauta Auto Login" FontSize="24" HorizontalOptions="Center" />
+                <Label Text="Conecta automáticamente al portal Nauta de Cuba" FontSize="14" HorizontalOptions="Center" />
+            </StackLayout>
+
+            <StackLayout Grid.Row="1" Padding="20">
+                <Frame BackgroundColor="{DynamicResource SecondaryColor}" Padding="24" CornerRadius="10">
+                    <Label Text="Selecciona una pestaña del menú inferior para comenzar"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="16" />
+                </Frame>
+            </StackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

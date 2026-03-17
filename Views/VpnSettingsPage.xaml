@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NautaAutoLogin.Views.VpnSettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:NautaAutoLogin.ViewModels"
+    x:DataType="viewmodels:MainViewModel"
+    Title="Configuración de VPN">
+
+    <ContentPage.Resources>
+        <Style x:Key="WindowsButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0078D7"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#429CE3" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#005A9E" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#CCCCCC" />
+                                <Setter Property="TextColor" Value="#666666" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25"
+                             VerticalOptions="Fill"
+                             HorizontalOptions="Fill"
+                             Padding="20">
+
+            <!-- Encabezado REMOVED -->
+
+            <!-- Estado de la VPN -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Estado de la VPN"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                <Border StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        Padding="15"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="Estado:" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="{Binding VpnStatus}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="Conectado:" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="{Binding IsVpnConnected, StringFormat='{}{0:Yes/No}'}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                    <Button Grid.Column="0"
+                            Text="Conectar"
+                            Command="{Binding ConnectVpnCommand}"
+                            HeightRequest="40"
+                            Style="{StaticResource WindowsButtonStyle}"
+                            IsEnabled="{Binding IsVpnConnected, Converter={StaticResource InvertedBoolConverter}, Mode=OneWay}" />
+
+                    <Button Grid.Column="1"
+                            Text="Desconectar"
+                            Command="{Binding DisconnectVpnCommand}"
+                            HeightRequest="40"
+                            Style="{StaticResource WindowsButtonStyle}"
+                            IsEnabled="{Binding IsVpnConnected, Mode=OneWay}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Configuración de la VPN -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Configuración de la VPN"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                <Border StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        Padding="15"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                    <VerticalStackLayout Spacing="15">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Servidor" FontSize="14" FontAttributes="Bold" />
+                            <Entry Placeholder="Dirección del servidor VPN"
+                                   Text="vpn.example.com" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Usuario" FontSize="14" FontAttributes="Bold" />
+                            <Entry Placeholder="Nombre de usuario"
+                                   Text="vpnuser" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Contraseña" FontSize="14" FontAttributes="Bold" />
+                            <Entry Placeholder="Contraseña"
+                                   Text="vpnpass"
+                                   IsPassword="True" />
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Switch IsToggled="{Binding UseVpn}" />
+                            <Label Text="Usar VPN"
+                                   VerticalOptions="Center"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Switch x:Name="AutoConnectVpnSwitch" />
+                            <Label Text="Conectar automáticamente al iniciar"
+                                   VerticalOptions="Center"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

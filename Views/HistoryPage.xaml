@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NautaAutoLogin.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:NautaAutoLogin.ViewModels"
+    xmlns:models="clr-namespace:NautaAutoLogin.Models"
+    x:DataType="viewmodels:MainViewModel"
+    Title="Historial">
+
+    <ContentPage.Resources>
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2563EB"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        
+        <Style x:Key="DangerButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#EF4444"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" 
+                             VerticalOptions="Fill" 
+                             HorizontalOptions="Center"
+                             MaximumWidthRequest="500"
+                             Padding="20">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Historial"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+                <Label Text="Registro de conexiones"
+                       FontSize="14"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <!-- Acciones -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Actualizar" Command="{Binding RefreshHistoryCommand}" Style="{StaticResource MinimalButtonStyle}"/>
+                <Button Grid.Column="1" Text="Exportar" Command="{Binding ExportHistoryCommand}" Style="{StaticResource MinimalButtonStyle}"/>
+                <Button Grid.Column="2" Text="Limpiar" Command="{Binding ClearHistoryCommand}" Style="{StaticResource DangerButtonStyle}"/>
+            </Grid>
+
+            <!-- Lista -->
+            <CollectionView ItemsSource="{Binding ConnectionHistory}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ConnectionHistory">
+                        <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="15"
+                                Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding Username}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                                    <Label FontSize="12" TextColor="Gray">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="{}{0:dd/MM/yyyy HH:mm} - {1}">
+                                                <Binding Path="ConnectionTime"/>
+                                                <Binding Path="ConnectionDuration" StringFormat="Duración: {0:hh\\:mm\\:ss}"/>
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding TimeRemaining}" FontSize="14" TextColor="#10B981" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="40" Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="48" TextColor="Gray" HorizontalOptions="Center"/>
+                        <Label Text="No hay historial" FontSize="16" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

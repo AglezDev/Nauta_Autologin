@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NautaAutoLogin.Views.HelpPage"
+             Title="Ayuda">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" HorizontalOptions="Fill">
+            
+            <Label Text="Ayuda"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="¿Cómo usar?" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                    <Label Text="1. Ingresa tu usuario y contraseña de Nauta&#x0a;2. Activa 'Recordar credenciales' para guardar&#x0a;3. Presiona 'Conectar' para iniciar sesión&#x0a;4. La aplicación se conectará automáticamente cuando detecte la red" 
+                           FontSize="14" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Border>
+
+                <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="20">
+                </Border>
+
+                <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="20">
+                </Border>
+
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Soporte" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                    <Label Text="Para reportar problemas o sugerencias, contacta a través de GitHub." 
+                           FontSize="14" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

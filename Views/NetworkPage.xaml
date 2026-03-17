@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NautaAutoLogin.Views.NetworkPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:NautaAutoLogin.ViewModels"
+    xmlns:models="clr-namespace:NautaAutoLogin.Models"
+    xmlns:controls="clr-namespace:NautaAutoLogin.Controls"
+    x:DataType="viewmodels:MainViewModel"
+    Title="Red">
+
+    <ContentPage.Resources>
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2563EB"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="48"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+        
+        <Style x:Key="MinimalEntryStyle" TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"/>
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Setter Property="PlaceholderColor" Value="Gray"/>
+            <Setter Property="HeightRequest" Value="48"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#EF4444"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="48"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        
+        <Style x:Key="IconLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="WidthRequest" Value="24"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="25"
+                                 VerticalOptions="Fill"
+                                 HorizontalOptions="Center"
+                                 MaximumWidthRequest="500"
+                                 Padding="20">
+
+                <!-- Información de red actual -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Red Actual"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+
+                    <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <VerticalStackLayout Spacing="15">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="&#xE839;" FontFamily="Segoe MDL2 Assets" 
+                                       FontSize="18" TextColor="#2563EB" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{Binding CurrentNetwork}" 
+                                       FontSize="16" TextColor="{AppThemeBinding Light=#111827, Dark=White}" VerticalOptions="Center"/>
+                            </Grid>
+                            <BoxView HeightRequest="1" Color="LightGray" Opacity="0.3"/>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="IP:" FontAttributes="Bold" FontSize="14" TextColor="Gray" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="Detectando..." x:Name="IpLabel" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" VerticalOptions="Center"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="Gateway:" FontAttributes="Bold" FontSize="14" TextColor="Gray" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="Detectando..." x:Name="GatewayLabel" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" VerticalOptions="Center"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Redes conocidas -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Redes Guardadas"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+
+                    <CollectionView ItemsSource="{Binding KnownNetworks}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Network">
+                            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="15"
+                                        Margin="0,0,0,10">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                            <Label Text="{Binding Ssid}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                                            <Label Text="{Binding DateAdded, StringFormat='Agregada: {0:dd/MM/yyyy}'}"
+                                                   FontSize="12"
+                                                   TextColor="Gray" />
+                                        </VerticalStackLayout>
+
+                                        <Button Grid.Column="1"
+                                                Text="&#xE74D;"
+                                                FontFamily="Segoe MDL2 Assets"
+                                                Command="{Binding Source={x:RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveSelectedNetworkCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#EF4444"
+                                                TextColor="White"
+                                                WidthRequest="48"
+                                                CornerRadius="8"
+                                                VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Text="Agregar Red Actual"
+                            Command="{Binding AddCurrentNetworkCommand}"
+                            Style="{StaticResource MinimalButtonStyle}"/>
+                </VerticalStackLayout>
+
+                <!-- Opciones -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Opciones"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+
+                    <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="20">
+                        <VerticalStackLayout Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="Detectar Desconexiones" FontSize="15" TextColor="{AppThemeBinding Light=#111827, Dark=White}" VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" IsToggled="{Binding DetectDisconnections}" />
+                            </Grid>
+                            <BoxView HeightRequest="1" Color="LightGray" Opacity="0.3"/>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="Auto-conectar" FontSize="15" TextColor="{AppThemeBinding Light=#111827, Dark=White}" VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" IsToggled="{Binding AutoConnect}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:NotificationControl HorizontalOptions="End" VerticalOptions="Start" Margin="20" ZIndex="1000" Notifications="{Binding Notifications}"/>
+    </Grid>
+</ContentPage>

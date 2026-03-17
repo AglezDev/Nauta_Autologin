@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NautaAutoLogin.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:NautaAutoLogin"
+    xmlns:views="clr-namespace:NautaAutoLogin.Views"
+    xmlns:converters="clr-namespace:NautaAutoLogin.Converters"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.NavBarIsVisible="False"
+    Title="Nauta Auto Login">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <!-- InvertedBoolConverter moved to App.xaml for global access -->
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <FlyoutItem Title="Acceso">
+        <ShellContent Route="AccessPage" ContentTemplate="{DataTemplate views:AccessPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Red">
+        <ShellContent Route="NetworkPage" ContentTemplate="{DataTemplate views:NetworkPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Historial">
+        <ShellContent Route="HistoryPage" ContentTemplate="{DataTemplate views:HistoryPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Usuarios">
+        <ShellContent Route="UserManagementPage" ContentTemplate="{DataTemplate views:UserManagementPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="VPN">
+        <ShellContent Route="VpnSettingsPage" ContentTemplate="{DataTemplate views:VpnSettingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Configuración">
+        <ShellContent Route="SettingsPage" ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

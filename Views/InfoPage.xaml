@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="NautaAutoLogin.Views.InfoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:NautaAutoLogin.ViewModels"
+    x:DataType="viewmodels:MainViewModel"
+    Title="Información">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" HorizontalOptions="Fill">
+            
+            <Label Text="Información"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#111827, Dark=White}" />
+
+            <!-- Sistema -->
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+            </Border>
+
+            <!-- Configuración -->
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+            </Border>
+
+            <!-- Estado -->
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Sistema" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Grid.Column="0" Text="Sistema:" FontSize="14" TextColor="Gray"/>
+                        <Label Grid.Column="1" Text="Windows" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                        <Label Grid.Column="0" Text="Versión:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="2.0" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                        <Label Grid.Column="0" Text="Fecha:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding CurrentDateTime, StringFormat='{0:yyyy-MM-dd HH:mm}'}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Configuración -->
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Configuración" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Grid.Column="0" Text="Usuario:" FontSize="14" TextColor="Gray"/>
+                        <Label Grid.Column="1" Text="{Binding CurrentUsername, TargetNullValue='No seleccionado'}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                        <Label Grid.Column="0" Text="Recordar:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding RememberCredentials}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                        <Label Grid.Column="0" Text="Auto-conectar:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding AutoConnect}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                        <Label Grid.Column="0" Text="Redes:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding KnownNetworks.Count}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Estado -->
+            <Border BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#1F2937}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Conexión" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Grid.Column="0" Text="Estado:" FontSize="14" TextColor="Gray"/>
+                        <Label Grid.Column="1" Text="{Binding StatusText}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}"/>
+                        <Label Grid.Column="0" Text="Red:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding CurrentNetwork, TargetNullValue='No conectado'}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                        <Label Grid.Column="0" Text="Tiempo:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding TimeConnected}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                        <Label Grid.Column="0" Text="Restante:" FontSize="14" TextColor="Gray" Margin="0,5,0,0"/>
+                        <Label Grid.Column="1" Text="{Binding TimeRemaining}" FontSize="14" TextColor="{AppThemeBinding Light=#111827, Dark=White}" Margin="0,5,0,0"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Actualizar" 
+                    Clicked="UpdateInfo_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    HeightRequest="48"
+                    CornerRadius="8"
+                    FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
