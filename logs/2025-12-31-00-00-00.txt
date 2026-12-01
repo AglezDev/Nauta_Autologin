@@ -1,0 +1,31 @@
+Registro de modificaciones realizadas en el proyecto Nauta Auto Login
+
+Fecha y hora: miércoles, 31 de diciembre de 2025
+
+Cambios realizados:
+
+1. Implementación de detección de desconexión de internet:
+   - Modificado NetworkMonitorService.cs para agregar funcionalidad de ping y verificación de conectividad a internet
+   - Agregado evento InternetConnectivityChanged para notificar cambios en la conectividad
+   - Modificado MainViewModel.cs para manejar eventos de conectividad e intentar reconexión automática
+   - Agregado nuevo setting "DetectDisconnections" en la configuración
+   - Actualizado SettingsPage.xaml para incluir el switch de detección de desconexiones
+
+2. Implementación de funcionalidad de VPN:
+   - Creado IVpnService.cs e interfaz para servicios de VPN
+   - Creado VpnService.cs con implementación básica de VPN
+   - Agregado servicio de VPN a MauiProgram.cs
+   - Actualizado MainViewModel.cs para incluir funcionalidad de VPN
+   - Creado VpnSettingsPage.xaml y VpnSettingsPage.xaml.cs para configuración de VPN
+   - Agregado InvertedBoolConverter para manejo de estados de botones
+   - Actualizado AppShell.xaml para incluir página de VPN en el menú
+
+3. Actualización de modelos y servicios:
+   - Actualizado Configuration.cs para incluir la propiedad DetectDisconnections
+   - Actualizado INetworkMonitorService.cs para incluir nuevos métodos y eventos
+   - Actualizado MainViewModel.cs para manejar la nueva funcionalidad
+
+4. Estructura de archivos:
+   - Creada carpeta Converters
+   - Creados nuevos archivos para la funcionalidad de VPN
+   - Actualizados archivos existentes para integrar nuevas funcionalidades

@@ -5,7 +5,7 @@ namespace NautaAutoLogin.Models
     public class Configuration
     {
         public string Username { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty; // Encriptada
+        public string Password { get; set; } = string.Empty; // En memoria; ConfigurationService la persiste cifrada.
         public bool RememberCredentials { get; set; } = false;
         public bool AutoConnect { get; set; } = false;
         public bool StartWithWindows { get; set; } = false;

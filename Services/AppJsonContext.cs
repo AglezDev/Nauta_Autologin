@@ -10,7 +10,8 @@ namespace NautaAutoLogin.Services
     [JsonSerializable(typeof(User))]
     [JsonSerializable(typeof(Network))]
     [JsonSerializable(typeof(ConnectionHistory))]
-    public partial class AppJsonContext : JsonSerializerContext
+    [JsonSerializable(typeof(EncryptedCredentialVault))]
+    internal partial class AppJsonContext : JsonSerializerContext
     {
     }
 }

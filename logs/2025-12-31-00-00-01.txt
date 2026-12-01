@@ -1,0 +1,26 @@
+Registro de modificaciones realizadas en el proyecto Nauta Auto Login - Actualización
+
+Fecha y hora: miércoles, 31 de diciembre de 2025
+
+Cambios adicionales realizados:
+
+1. Implementación de lógica mejorada para detección de desconexión:
+   - Modificado NetworkMonitorService.cs para implementar lógica de 5 intentos de ping consecutivos
+   - Agregado contador de fallos de ping para determinar desconexión real
+   - Actualizado OnInternetConnectivityChanged en MainViewModel.cs para verificar conectividad con portal Nauta
+   - Implementado intento de reconexión si se detecta pérdida de conectividad
+
+2. Implementación de lógica de VPN según especificaciones:
+   - Agregado setting "UseVpn" en la configuración
+   - Actualizado ConnectAsync en MainViewModel.cs para activar VPN 5 segundos después de iniciar sesión
+   - Actualizado DisconnectAsync en MainViewModel.cs para desconectar VPN primero y luego desconectar usuario después de 5 segundos
+   - Actualizado SettingsPage.xaml para incluir switch de activación de VPN
+   - Actualizado Configuration.cs para incluir propiedad UseVpn
+
+3. Actualización de modelos y servicios:
+   - Actualizado NetworkMonitorService para implementar lógica de múltiples intentos de ping
+   - Actualizado MainViewModel para manejar la nueva lógica de conexión/desconexión con VPN
+   - Actualizado VpnService con comentarios sobre implementación real
+
+4. Estructura de archivos:
+   - Actualizados archivos existentes para integrar nuevas funcionalidades de VPN y detección de desconexión

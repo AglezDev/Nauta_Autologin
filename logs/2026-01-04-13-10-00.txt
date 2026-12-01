@@ -1,0 +1,16 @@
+Registro de modificaciones - domingo, 4 de enero de 2026, 13:10:00
+
+Se han reescrito completamente los archivos relacionados con la pantalla de gestión de red:
+
+1. Se actualizó NetworkPage.xaml:
+   - Se mantuvo la información de red actual (SSID, IP, Gateway)
+   - Se mantuvieron las funcionalidades de gestión de redes conocidas
+   - Se agregaron controles para las opciones de red (Detectar Desconexiones, Autoconectar)
+   - Se mantuvo el sistema de notificaciones en la esquina superior derecha
+   - Se ocultó el botón de "Actualizar Información de Red" como se solicitó anteriormente
+   - Se mejoró el diseño visual con estilos adicionales
+
+2. Se actualizó NetworkPage.xaml.cs:
+   - Se mantuvo la funcionalidad de actualización de información de red
+   - Se agregó manejo de errores con notificaciones
+   - Se aseguró que las notificaciones se muestren correctamente desde la vista

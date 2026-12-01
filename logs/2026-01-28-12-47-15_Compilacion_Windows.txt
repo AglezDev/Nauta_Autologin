@@ -1,0 +1,7 @@
+Se han realizado las siguientes acciones en el proyecto:
+
+1. Se eliminó la carpeta bin
+2. Se recompiló el proyecto solo para Windows usando el comando: dotnet build -r win-x64
+
+La compilación se completó exitosamente con algunos warnings pero sin errores. El ensamblado resultante se encuentra en:
+D:\PROYECTOS\otros NO TOCAR\nauta-auto-login\nauta-maui\bin\Debug\net8.0-windows10.0.19041.0\win-x64\NautaAutoLogin.dll

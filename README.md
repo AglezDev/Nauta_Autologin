@@ -141,8 +141,16 @@ Archivos de configuración:
 - `users.json` - Usuarios guardados
 - `networks.json` - Redes conocidas
 - `history.json` - Historial de conexiones
+- `credentials.v1.bin` - Bóveda cifrada de credenciales, protegida con DPAPI para el usuario actual de Windows
 
-**IMPORTANTE:** Las contraseñas se guardan con codificación básica (Base64). Para mayor seguridad en producción, considera usar encriptación más robusta.
+### Seguridad de credenciales y conexión
+
+- Las contraseñas guardadas se cifran con **Windows DPAPI (`CurrentUser`)** y se mantienen en `credentials.v1.bin`. Solo el mismo usuario de Windows puede descifrarlas; no se trata de un hash porque la aplicación necesita recuperar la contraseña para iniciar sesión en Nauta.
+- `config.json` y `users.json` conservan preferencias, nombres de usuario y metadatos, pero no guardan contraseñas en claro. `networks.json` sigue guardando la configuración no sensible de redes conocidas.
+- Al abrir una versión con contraseñas heredadas en los `config.json`/`users.json` de esta aplicación, la aplicación las pasa primero a DPAPI y verifica que la bóveda pueda leerse. Solo después elimina las propiedades `Password` de esos dos JSON; los demás campos se conservan. Archivos en otras rutas no forman parte de esa migración. Si el cifrado/verificado falla, los JSON heredados no se reescriben.
+- Los guardados conservan propiedades JSON desconocidas en la configuración, usuarios y redes existentes; si DPAPI no puede abrir una bóveda existente, la aplicación no la reemplaza.
+- La comunicación con `secure.etecsa.net:8443` usa la validación TLS predeterminada de .NET. Las redirecciones de solicitudes de autenticación solo se siguen si permanecen en HTTPS y en el mismo origen del portal.
+- DPAPI protege datos en reposo frente a la lectura casual de los JSON, pero no protege contra malware ejecutado como el mismo usuario ni contra la inspección de memoria mientras la aplicación está iniciada.
 
 ## Estructura del Proyecto
 

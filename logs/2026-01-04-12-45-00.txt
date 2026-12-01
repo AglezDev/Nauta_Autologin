@@ -1,0 +1,23 @@
+Registro de modificaciones - domingo, 4 de enero de 2026, 12:45:00
+
+Se han realizado las siguientes modificaciones en la carpeta Tenedoor-Cliente (nauta-maui):
+
+1. Se han reemplazado todos los mensajes de alerta (DisplayAlert) con el nuevo sistema de notificaciones
+2. Se han actualizado los siguientes métodos en MainViewModel.cs para usar notificaciones en lugar de interrupciones:
+   - ConnectAsync: mensajes de error de conexión
+   - DisconnectAsync: mensajes de error de desconexión
+   - AddNewUserAsync: mensajes de éxito/error al agregar usuario
+   - AddCurrentNetwork: mensajes de éxito/error al agregar red
+   - RemoveSelectedNetwork: mensajes de información/error al eliminar red
+   - ClearHistoryAsync: mensajes de éxito/error al limpiar historial
+   - ExportHistoryAsync: mensajes de información/éxito/error al exportar historial
+   - AddUserAsync: mensajes de error/éxito al agregar usuario
+   - EditUserAsync: mensajes de éxito al actualizar usuario
+   - DeleteUserAsync: mensajes de éxito/error al eliminar usuario
+   - ShowUsersAsync: mensajes de información cuando no hay usuarios
+   - SaveConfigurationAsync: mensajes de éxito al guardar configuración
+   - ConnectVpnAsync: mensajes de error al conectar VPN
+   - DisconnectVpnAsync: mensajes de error al desconectar VPN
+3. Se ha mantenido el nuevo sistema de notificaciones en la esquina superior derecha
+4. Las notificaciones ahora aparecen sin interrumpir el funcionamiento del programa
+5. Se han eliminado todas las referencias al antiguo método ShowNotification en favor del nuevo AddNotification

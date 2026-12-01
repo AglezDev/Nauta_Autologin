@@ -1,0 +1,14 @@
+Registro de modificaciones - domingo, 4 de enero de 2026, 13:00:00
+
+Se han realizado las siguientes modificaciones en la carpeta Tenedoor-Cliente (nauta-maui):
+
+1. Se corrigió el sistema de notificaciones para que se muestren correctamente en la pantalla de Acceso:
+   - Se actualizó el método AddNotification en NotificationControl.xaml.cs para que todas las notificaciones se eliminen automáticamente después de 5 segundos
+   - Se mantuvieron todas las funcionalidades de notificación ya implementadas
+   - Se aseguró que las notificaciones aparezcan en la esquina superior derecha en todas las pantallas
+
+2. Se mantuvieron todas las funcionalidades anteriores:
+   - Eliminación del botón de "Actualizar" en la pantalla de Conectado
+   - Sistema de notificaciones en la esquina superior derecha
+   - Reemplazo de mensajes de alerta con notificaciones no intrusivas
+   - Mantenimiento de la funcionalidad en la pantalla de Red

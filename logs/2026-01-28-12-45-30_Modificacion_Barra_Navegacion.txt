@@ -1,0 +1,6 @@
+Se ha modificado el archivo AppShell.xaml para ocultar la barra de navegación superior en todas las pantallas de la aplicación.
+
+Cambio realizado:
+- Se agregó la propiedad Shell.NavBarIsVisible="False" al elemento Shell en AppShell.xaml
+
+Esto elimina la parte superior de cada pantalla donde aparecía el nombre de la pantalla, cumpliendo con el requerimiento del usuario.

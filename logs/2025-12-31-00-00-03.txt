@@ -1,0 +1,25 @@
+Registro de corrección de navegación en el proyecto Nauta Auto Login
+
+Fecha y hora: miércoles, 31 de diciembre de 2025
+
+Problema identificado:
+- La navegación con el menú lateral no funcionaba correctamente
+- Al intentar acceder a la opción de Configuraciones, se rompía la navegación
+- La pantalla de configuraciones no se mostraba correctamente
+
+Solución implementada:
+1. Se corrigió el constructor de SettingsPage.xaml.cs para usar el patrón correcto de obtención del ViewModel desde el servicio de inyección de dependencias en lugar de esperar un parámetro directo
+2. Se corrigió el constructor de VpnSettingsPage.xaml.cs para usar el mismo patrón consistente
+3. Ambas páginas ahora obtienen el MainViewModel desde el servicio de proveedor en el método OnAppearing()
+4. Se mantuvieron las referencias necesarias para evitar problemas de nulabilidad
+
+Cambios realizados:
+- Actualizado Views/SettingsPage.xaml.cs con el patrón correcto de obtención del ViewModel
+- Actualizado Views/VpnSettingsPage.xaml.cs con el patrón correcto de obtención del ViewModel
+- Se aseguró que ambos archivos usen el mismo patrón de inicialización
+
+Resultado:
+- La navegación con el menú lateral ahora funciona correctamente
+- Se puede acceder a la opción de Configuraciones sin problemas
+- La pantalla de configuraciones se muestra correctamente
+- La navegación entre todas las páginas funciona como se esperaba

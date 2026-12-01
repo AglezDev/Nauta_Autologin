@@ -1,0 +1,26 @@
+Registro de modificaciones - domingo, 4 de enero de 2026, 12:50:00
+
+Se han completado todas las modificaciones solicitadas en la carpeta Tenedoor-Cliente (nauta-maui):
+
+1. Se eliminó el botón de "Actualizar" en la pantalla de Conectado (AccessPage.xaml)
+2. Se implementó un nuevo sistema de notificaciones en la esquina superior derecha:
+   - Se creó el modelo Notification.cs
+   - Se creó el control NotificationControl.xaml y NotificationControl.xaml.cs
+   - Se creó el convertidor NotificationColorConverter.cs
+   - Se integró el sistema de notificaciones en MainViewModel.cs
+   - Se agregó el control de notificaciones a AccessPage.xaml
+   - Se agregó el control de notificaciones a NetworkPage.xaml
+3. Se eliminó el botón de "Actualizar Información" de NetworkPage.xaml
+4. Se mantuvo la información de red actual (SSID, IP, Gateway) en NetworkPage.xaml
+5. Se eliminó el sistema de notificaciones antiguo de AccessPage.xaml
+6. Se reemplazaron todos los mensajes de alerta (DisplayAlert) con notificaciones no intrusivas
+7. Se actualizaron los métodos en MainViewModel.cs para usar el nuevo sistema de notificaciones
+
+El nuevo sistema de notificaciones:
+- Aparece en la esquina superior derecha
+- Muestra notificaciones sutiles y minimalistas
+- Tiene una duración de 5 segundos
+- Las nuevas notificaciones aparecen arriba y las anteriores bajan
+- Cada notificación tiene un botón de cierre
+- Soporta diferentes tipos (éxito, error, advertencia, información)
+- No interrumpe el funcionamiento del programa con diálogos de aceptar/cancelar

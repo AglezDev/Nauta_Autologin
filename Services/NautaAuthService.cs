@@ -27,6 +27,7 @@ namespace NautaAutoLogin.Services
         private readonly HttpClient _httpClient;
         private readonly ILogger<NautaAuthService>? _logger;
         private readonly HttpClientHandler _httpClientHandler;
+        private readonly HttpClient _connectivityClient;
         
         // Almacenar la sesión activa
         private NautaSession? _currentSession;
@@ -37,16 +38,22 @@ namespace NautaAutoLogin.Services
             
             _httpClientHandler = new HttpClientHandler
             {
-                ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true,
                 UseCookies = true,
                 CookieContainer = new System.Net.CookieContainer(),
-                AllowAutoRedirect = true 
+                // Las redirecciones de solicitudes con credenciales se validan antes de seguirlas.
+                AllowAutoRedirect = false
             };
             
             _httpClient = new HttpClient(_httpClientHandler)
             {
                 Timeout = TimeSpan.FromSeconds(30),
                 BaseAddress = new Uri("https://secure.etecsa.net:8443/")
+            };
+
+            // Sonda separada: no lleva credenciales ni comparte cookies con el portal Nauta.
+            _connectivityClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = true })
+            {
+                Timeout = TimeSpan.FromSeconds(10)
             };
             
             _httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36");
@@ -71,8 +78,7 @@ namespace NautaAutoLogin.Services
                     ["wlanmac"] = ""
                 };
 
-                var content = new FormUrlEncodedContent(formData);
-                var response = await _httpClient.PostAsync(loginUrl, content);
+                using var response = await SendNautaRequestAsync(HttpMethod.Post, loginUrl, formData);
                 var responseContent = await response.Content.ReadAsStringAsync();
 
                 if (response.IsSuccessStatusCode)
@@ -114,6 +120,61 @@ namespace NautaAutoLogin.Services
                 return false;
             }
         }
+
+        private async Task<HttpResponseMessage> SendNautaRequestAsync(
+            HttpMethod method,
+            string url,
+            IReadOnlyDictionary<string, string>? formData = null)
+        {
+            var requestUri = new Uri(url, UriKind.Absolute);
+            if (!IsAllowedNautaUri(requestUri))
+                throw new InvalidOperationException("La solicitud Nauta debe usar el origen HTTPS configurado.");
+
+            for (var redirectCount = 0; redirectCount <= 5; redirectCount++)
+            {
+                using var request = new HttpRequestMessage(method, requestUri);
+                if (method == HttpMethod.Post && formData != null)
+                    request.Content = new FormUrlEncodedContent(formData);
+
+                var response = await _httpClient.SendAsync(request);
+                var statusCode = (int)response.StatusCode;
+                var isRedirect = statusCode is 301 or 302 or 303 or 307 or 308;
+                if (!isRedirect || response.Headers.Location == null)
+                    return response;
+
+                var nextUri = new Uri(requestUri, response.Headers.Location);
+                if (!IsAllowedNautaUri(nextUri))
+                {
+                    _logger?.LogWarning("Se bloqueó una redirección Nauta fuera del origen HTTPS permitido.");
+                    return response;
+                }
+
+                if (redirectCount == 5)
+                {
+                    _logger?.LogWarning("Se alcanzó el límite de redirecciones del portal Nauta.");
+                    return response;
+                }
+
+                var changesPostToGet = ((statusCode == 301 || statusCode == 302) && method == HttpMethod.Post) ||
+                                       (statusCode == 303 && method != HttpMethod.Head);
+                if (changesPostToGet)
+                {
+                    method = HttpMethod.Get;
+                    formData = null;
+                }
+
+                response.Dispose();
+                requestUri = nextUri;
+            }
+
+            throw new InvalidOperationException("No se pudo completar la solicitud al portal Nauta.");
+        }
+
+        private static bool IsAllowedNautaUri(Uri uri) =>
+            string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(uri.Host, "secure.etecsa.net", StringComparison.OrdinalIgnoreCase) &&
+            uri.Port == 8443 &&
+            string.IsNullOrEmpty(uri.UserInfo);
 
         private NautaSession ExtractSessionInfo(string html, string username)
         {
@@ -180,8 +241,7 @@ namespace NautaAutoLogin.Services
                     ["wlanmac"] = _currentSession.WlanMac
                 };
 
-                var content = new FormUrlEncodedContent(formData);
-                var response = await _httpClient.PostAsync(url, content);
+                using var response = await SendNautaRequestAsync(HttpMethod.Post, url, formData);
                 
                 if (response.IsSuccessStatusCode)
                 {
@@ -227,8 +287,7 @@ namespace NautaAutoLogin.Services
                     ["remove"] = "1"
                 };
 
-                var content = new FormUrlEncodedContent(formData);
-                var response = await _httpClient.PostAsync(url, content);
+                using var response = await SendNautaRequestAsync(HttpMethod.Post, url, formData);
                 var responseText = await response.Content.ReadAsStringAsync();
 
                 if (response.IsSuccessStatusCode)
@@ -242,7 +301,7 @@ namespace NautaAutoLogin.Services
                 
                 // Fallback: Intentar método GET si POST falla
                 // A veces el logout por GET a LogoutServlet también funciona si las cookies se mantienen
-                var getResponse = await _httpClient.GetAsync(url);
+                using var getResponse = await SendNautaRequestAsync(HttpMethod.Get, url);
                 if (getResponse.IsSuccessStatusCode) return true;
                 
                 return false;
@@ -257,7 +316,7 @@ namespace NautaAutoLogin.Services
         {
             try
             {
-                var response = await _httpClient.GetAsync("http://www.google.com");
+                using var response = await _connectivityClient.GetAsync("http://www.google.com");
                 var finalUri = response.RequestMessage?.RequestUri?.ToString() ?? "";
                 return !finalUri.Contains("secure.etecsa.net");
             }
@@ -271,6 +330,7 @@ namespace NautaAutoLogin.Services
         {
             _httpClient?.Dispose();
             _httpClientHandler?.Dispose();
+            _connectivityClient?.Dispose();
         }
     }
 }
