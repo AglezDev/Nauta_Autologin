@@ -185,7 +185,7 @@ nauta-maui/
 
 ## Capturas de Pantalla
 
-| Pantalla Principal | Gestión de Redes | Configuraciones |
+| Pantalla Principal | Menú lateral | Configuraciones |
 | :---: | :---: | :---: |
 | ![Pantalla 1](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095317.png) | ![Pantalla 2](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095326.png) | ![Pantalla 3](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095340.png) |
 
