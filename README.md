@@ -183,6 +183,12 @@ nauta-maui/
 └── Resources/              # Recursos (iconos, imágenes)
 ```
 
+## Capturas de Pantalla
+
+| Pantalla Principal | Gestión de Redes | Historial |
+| :---: | :---: | :---: |
+| ![Pantalla 1](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095317.png) | ![Pantalla 2](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095326.png) | ![Pantalla 3](Screenshoots/Captura%20de%20pantalla%202026-12-01%20095340.png) |
+
 ## Solución de problemas
 
 **Error de conexión:**
